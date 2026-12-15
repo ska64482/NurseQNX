@@ -1,0 +1,83 @@
+Microsoft Windows [Version 10.0.26100.9711]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\USER>cd %USERPROFILE%\qnx-vm
+
+C:\Users\USER\qnx-vm>dir qnx*
+ Volume in drive C has no label.
+ Volume Serial Number is 1E68-0C81
+
+ Directory of C:\Users\USER\qnx-vm
+
+12/15/2026  12:19 PM                80 qnx.bat
+12/15/2026  12:21 PM             9,504 qnx.ps1
+               2 File(s)          9,584 bytes
+               0 Dir(s)  145,478,193,152 bytes free
+
+C:\Users\USER\qnx-vm>qnx doctor
+==> Checking your QNX setup
+[ OK ]  QNX environment loads and the compiler (qcc) is available
+[ OK ]  SSH client found
+[ OK ]  SSH key found: C:\Users\USER\.ssh\id_ed25519
+[WARN]  vmrun exists but is not on PATH (C:\Program Files\VMware\VMware Workstation)
+        Run: qnx doctor --fix
+[ OK ]  QNX VM found and answering at 192.168.172.128
+
+1 problem(s) left. See the notes above.
+
+C:\Users\USER\qnx-vm>qnx run hello.c
+==> Loading the QNX environment
+==> Compiling hello.c for QNX (x86_64)
+[ OK ]  Built hello
+==> Finding the QNX VM
+[ OK ]  VM at 192.168.172.128
+==> Copying to the VM
+[ OK ]  Copied to /tmp/hello
+==> Running on QNX
+----------------------------------------
+Hello QNX!
+
+----------------------------------------
+[ OK ]  Done.
+
+C:\Users\USER\qnx-vm>qnx doctor --fix
+==> Checking your QNX setup
+[ OK ]  QNX environment loads and the compiler (qcc) is available
+[ OK ]  SSH client found
+[ OK ]  SSH key found: C:\Users\USER\.ssh\id_ed25519
+[ OK ]  FIXED: added vmrun folder to PATH (C:\Program Files\VMware\VMware Workstation)
+[ OK ]  QNX VM found and answering at 192.168.172.128
+
+Everything looks good. Try: qnx run hello.c
+
+C:\Users\USER\qnx-vm>shh root @192.168.172.128
+'shh' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\USER\qnx-vm>qnx doctor
+==> Checking your QNX setup
+[ OK ]  QNX environment loads and the compiler (qcc) is available
+[ OK ]  SSH client found
+[ OK ]  SSH key found: C:\Users\USER\.ssh\id_ed25519
+[WARN]  vmrun exists but is not on PATH (C:\Program Files\VMware\VMware Workstation)
+        Run: qnx doctor --fix
+[ OK ]  QNX VM found and answering at 192.168.172.128
+
+1 problem(s) left. See the notes above.
+
+C:\Users\USER\qnx-vm>qnx run hello.c
+==> Loading the QNX environment
+==> Compiling hello.c for QNX (x86_64)
+[ OK ]  Built hello
+==> Finding the QNX VM
+[ OK ]  VM at 192.168.172.128
+==> Copying to the VM
+[ OK ]  Copied to /tmp/hello
+==> Running on QNX
+----------------------------------------
+Hello QNX!
+
+----------------------------------------
+[ OK ]  Done.
+
+C:\Users\USER\qnx-vm>
